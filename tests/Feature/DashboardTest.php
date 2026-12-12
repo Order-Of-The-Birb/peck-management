@@ -51,3 +51,15 @@ test('authenticated users can visit the squadron applications section', function
     $response = $this->get(route('dashboard.squadron.applications'));
     $response->assertOk();
 });
+
+test('discord redirects to the configured invite url', function () {
+    config()->set('peck.discord_invite', 'https://discord.gg/test-invite');
+
+    $this->get('/discord')->assertRedirect('https://discord.gg/test-invite');
+});
+
+test('discord falls back to home when the invite url is not configured', function () {
+    config()->set('peck.discord_invite', null);
+
+    $this->get('/discord')->assertRedirect(route('home'));
+});

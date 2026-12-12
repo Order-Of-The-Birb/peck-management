@@ -3,6 +3,7 @@
 return [
     'squadron_name' => env('SQUADRON_NAME', 'Order Of The Birb'),
     'squadron_id' => env('SQUADRON_ID'),
+    'discord_invite' => env('DISCORD_INVITE'),
     'thunderapi_base_url' => env('THUNDERAPI_BASE_URL'),
     'thunderapi_members' => [
         'cache_seconds' => (int) env('THUNDERAPI_MEMBER_CACHE_SECONDS', 300),
