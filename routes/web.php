@@ -6,6 +6,10 @@ Route::get('/', function () {
     return redirect()->route('dashboard');
 })->name('home');
 
+Route::get('/discord', function () {
+    return redirect()->away(config('peck.discord_invite') ?: route('home'));
+});
+
 Route::get('/members', function () {
     return view('dashboard', [
         'dashboardSection' => 'members',
